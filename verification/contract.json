@@ -1,0 +1,8 @@
+{
+  "scope": "带 CSV 引号规则的 TSV 等宽表，支持转义引号、换行、整数转换和写回。最多 256 个单元，每格 255 字节。坏引号仅定位行。",
+  "domain": "列数 1 到 8 与声明列数笛卡尔积。",
+  "mutant": [
+    "            if fields.len != columns || (tmp.rows + 1) * columns > 256 { good = false; err.col = min(fields.len, columns) + 1; }",
+    "            if fields.len < columns || (tmp.rows + 1) * columns > 256 { good = false; err.col = min(fields.len, columns) + 1; }"
+  ]
+}
