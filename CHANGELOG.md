@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-tsv` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `cell`, `set_cell`, `boolean`, and `write_row` helpers.
+
+### Changed
+- Avoided full 64 KB temporary `Table` allocation/copy when parsing into an empty `Table` and used a fixed stack buffer for unquoting.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
