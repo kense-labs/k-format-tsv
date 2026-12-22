@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `27af230a420c9b05c29c5a80f34aa984baa4dbf6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `959958a6bb621d815710f9bccf86ba2c2806f429`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为带 CSV 引号规则的 TSV 等宽表，支持转义引号、换行、整数转换和写回。最多 256 个单元，每格 255 字节。坏引号仅定位行。
-- [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 8 个，为假的有 56 个。
+- [独立判据及枚举](model.k) 生成 65 个观察值，期望为真的有 9 个，为假的有 56 个。
 - 输入边界为列数 1 到 8 与声明列数笛卡尔积。
-- 契约文件 SHA-256 为 `223d2c15780af2775b4b584ffb5e7357c35cbea39f39b2550eb39d5c324a0e7b`。
+- 契约文件 SHA-256 为 `c56bad86a6aeb3f42fee8455c369a8f8e6075afb2c37f3bd2c90352d60288e07`。
 
 ## 结果
 
 ```text
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
-VERDICT: PASS
 states: 129 generated, 65 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=64 Evaluate=64
+VERDICT: PASS
+states: 131 generated, 66 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=65 Evaluate=65
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `            if fields.len != columns || (tmp.rows + 1) * columns > 256 { good = false; err.col = min(fields.len, columns) + 1; }` 改为 `            if fields.len < columns || (tmp.rows + 1) * columns > 256 { good = false; err.col = min(fields.len, columns) + 1; }` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if fields.len != columns || (dst.rows + 1) * columns > 256 {` 改为 `if fields.len < columns || (dst.rows + 1) * columns > 256 {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
